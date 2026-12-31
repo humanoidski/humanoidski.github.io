@@ -1,0 +1,17 @@
+Humanoid Skiing
+https://github.com/lzyang2000/HumanoidSki
+
+Browser models and display meshes are derived from the G1, T2 and H2
+assets in the training repository. The upstream notices in this directory
+describe the original assets. The browser build adds boots, skis and
+poles, fixes the boot angle and compiles the rigs for MuJoCo. Display
+meshes are simplified, recolored and stored in body coordinates.
+
+G1 and ankle assembly     Unitree.LICENSE, Ankle.LICENSE, Ankle.NOTICE
+T2                        Booster.LICENSE, Booster.NOTICE
+H2                        H2.LICENSE, H2.NOTICE
+
+MuJoCo 4.2.0              MuJoCo.LICENSE
+Three.js r188             Three.LICENSE
+Inter Tight               InterTight.LICENSE
+IBM Plex Mono             PlexMono.LICENSE

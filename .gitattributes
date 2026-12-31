@@ -1,0 +1,6 @@
+# Keep the distributed shader strings and library builds byte-for-byte.
+lib/*.js -text -diff linguist-vendored
+lib/*.LICENSE -whitespace
+*.bin binary
+*.wasm binary
+*.mesh binary

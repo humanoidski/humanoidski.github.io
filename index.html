@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e6edf4" />
+    <title>Humanoid Skiing</title>
+    <meta
+      name="description"
+      content="Run G1, T2 and H2 skiing policies in your browser. Watch the robots use depth and onboard sensors to choose tricks, land and brake."
+    />
+    <meta property="og:title" content="Humanoid Skiing" />
+    <meta
+      property="og:description"
+      content="Three humanoids read the snow and choose their own tricks. Try the live MuJoCo simulation."
+    />
+    <meta property="og:image" content="assets/poster.webp" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <a href="#demo" class="skip">Skip to simulator</a>
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></symbol>
+      <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 2 8M4 4v6h6" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24">
+        <path d="M4 4 16 12 4 20zM18 4h2v16h-2z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="shuffle" viewBox="0 0 24 24">
+        <path
+          d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2.4 0 3.9-1.6 5.2-3.4M14 9c1.2-1.9 2.5-3 4-3h3m-3-3 3 3-3 3"
+        />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="follow" viewBox="0 0 24 24">
+        <rect x="2" y="6" width="14" height="12" rx="2" />
+        <path d="m16 10 6-3v10l-6-3" />
+      </symbol>
+    </svg>
+    <header id="top">
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="#top"
+          ><img src="mark.svg" alt="" width="41" height="30" />Humanoid Skiing</a
+        >
+        <div class="links">
+          <a href="#demo">Demo</a>
+          <a href="#method">Method</a>
+          <a href="https://github.com/lzyang2000/HumanoidSki"
+            >GitHub <svg class="icon"><use href="#out" /></svg
+          ></a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="film">
+          <video
+            id="hero"
+            aria-label="G1 carving through snow, T2 performing a backflip, G1 skiing moguls and H2 spinning twice"
+            autoplay
+            muted
+            playsinline
+            loop
+            poster="assets/poster.webp"
+            preload="auto"
+          >
+            <source media="(max-width: 700px)" src="assets/mobile.mp4" type="video/mp4" />
+            <source src="assets/skiing.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="wrap intro">
+          <h1 id="title">Humanoid<br />Skiing<span>.</span></h1>
+          <p>G1, T2 and H2 read the snow, choose their own tricks and ski to a stop.</p>
+          <a class="action" href="#demo"
+            >Try the simulator <svg class="icon"><use href="#down" /></svg
+          ></a>
+        </div>
+        <div class="wrap timeline">
+          <button class="circle" id="film-toggle" aria-label="Pause film">
+            <svg class="icon"><use href="#pause" /></svg>
+          </button>
+          <div class="chapters" aria-label="Film highlights">
+            <button aria-label="G1 carving"><span></span></button>
+            <button aria-label="T2 backflip"><span></span></button>
+            <button aria-label="G1 moguls"><span></span></button>
+            <button aria-label="H2 720"><span></span></button>
+          </div>
+          <div class="caption mono" id="caption">G1 &nbsp;/&nbsp; Carving</div>
+        </div>
+      </section>
+      <section class="wrap simulator" id="demo" aria-labelledby="demo-title">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow mono">Interactive demo</div>
+            <h2 id="demo-title">Run the policy.</h2>
+          </div>
+          <div class="segmented" id="robots" role="group" aria-label="Robot">
+            <button data-robot="g1" aria-pressed="true">G1</button>
+            <button data-robot="t2" aria-pressed="false">T2</button>
+            <button data-robot="h2" aria-pressed="false">H2</button>
+          </div>
+        </div>
+        <div class="playground">
+          <div class="viewport" id="viewport">
+            <canvas
+              id="world"
+              tabindex="0"
+              aria-label="Live skiing simulation. Drag to orbit. Double click to reset the camera. Press space to play or pause."
+            ></canvas>
+            <div id="hud">
+              <div class="telemetry">
+                <div class="mono" id="course-label">G1 / Big air</div>
+                <div class="speed"><span id="speed">0</span><span class="mono">km/h</span></div>
+              </div>
+              <button id="depth-toggle" aria-label="Enlarge depth image" aria-pressed="false">
+                <canvas id="depth" width="32" height="18"></canvas>
+                <span class="mono">Depth <span id="depth-rate">25 Hz</span></span>
+              </button>
+            </div>
+            <div id="load" role="status">
+              <span class="spinner"></span><span id="load-copy">Loading the simulator</span
+              ><button id="retry" hidden>Retry</button>
+            </div>
+            <div class="transport">
+              <div class="event"><i></i><span id="phase">Reading the slope</span></div>
+              <div class="controls">
+                <button id="toggle" class="circle" aria-label="Pause" title="Pause">
+                  <svg class="icon"><use href="#pause" /></svg>
+                </button>
+                <button id="replay" aria-label="Restart run" title="Restart run">
+                  <svg class="icon"><use href="#restart" /></svg>
+                </button>
+                <button id="skip" aria-label="Next run" title="Next run">
+                  <svg class="icon"><use href="#next" /></svg>
+                </button>
+                <button id="rate" title="Playback speed" aria-label="Playback speed">1×</button>
+                <span class="spacer"></span>
+                <div class="camera">
+                  <svg class="icon"><use href="#follow" /></svg>
+                  <label for="camera" id="camera-label">Drone</label>
+                  <svg class="icon small"><use href="#chevron" /></svg>
+                  <select aria-label="Camera view" id="camera">
+                    <option value="drone">Drone</option>
+                    <option value="follow">Chase</option>
+                    <option value="side">Side</option>
+                    <option value="overhead">Overhead</option>
+                  </select>
+                </div>
+                <button id="full" title="Full screen" aria-label="Full screen">
+                  <svg class="icon"><use href="#expand" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <aside class="panel">
+            <div class="segmented" id="modes" role="group" aria-label="Control mode">
+              <button aria-pressed="true" data-mode="auto">Auto</button>
+              <button aria-pressed="false" data-mode="chain">Chain skills</button>
+            </div>
+            <div id="auto">
+              <p>Pick a course. The robot chooses its moves from depth and motion.</p>
+              <div id="courses" role="group" aria-label="Course"></div>
+            </div>
+            <div id="chain" hidden>
+              <div class="queue-tools">
+                <p>Pick up to 3 slopes.</p>
+                <button
+                  id="random"
+                  aria-label="Fill empty slots with random skills"
+                  title="Fill empty slots with distinct skills"
+                >
+                  <svg class="icon"><use href="#shuffle" /></svg>Random
+                </button>
+              </div>
+              <div class="group-title mono">Big air</div>
+              <div class="skill-grid" id="jumps" role="group" aria-label="Big air tricks"></div>
+              <div class="group-title mono">On snow</div>
+              <div class="skill-grid" id="turns" role="group" aria-label="On snow"></div>
+              <div class="tip">One continuous shot links separate runs.</div>
+              <div class="group-title">
+                <span class="mono">Halfpipe</span>
+                <button id="add-pipe" aria-label="Add halfpipe">
+                  <svg class="icon"><use href="#plus" /></svg>Add halfpipe
+                </button>
+              </div>
+              <div class="wall" role="group" aria-label="First wall" id="wall-a">
+                <span>Wall 1</span>
+              </div>
+              <div class="wall" role="group" aria-label="Second wall" id="wall-b">
+                <span>Wall 2</span>
+              </div>
+            </div>
+          </aside>
+          <div id="sequence" hidden>
+            <div id="queue-header">
+              <span class="mono" id="count" aria-live="polite">Sequence · 0/3</span>
+              <button id="clear">Clear</button>
+            </div>
+            <ol id="queue" aria-label="Your sequence"></ol>
+            <button id="start" class="action">
+              <span>Run sequence</span><svg class="icon"><use href="#play" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="run-info">
+          <div id="decisions" aria-live="polite"><span>Waiting for the first reading</span></div>
+          <div class="mono engine">MuJoCo 4.2 &nbsp;/&nbsp; WebAssembly</div>
+        </div>
+        <noscript>Enable JavaScript to run the simulation.</noscript>
+      </section>
+      <section class="wrap hardware" aria-labelledby="hardware-title">
+        <h2 id="hardware-title">Let’s bring it to hardware<span>!</span></h2>
+        <a class="action" href="https://x.com/messages/compose?recipient_id=1060004124257792000"
+          >Get in touch <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+        ></a>
+      </section>
+      <section id="method" aria-labelledby="method-title">
+        <div class="wrap">
+          <div class="eyebrow mono">Method</div>
+          <h2 id="method-title">How it decides.</h2>
+          <div class="steps">
+            <article>
+              <picture class="snapshot">
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/read.webp" />
+                <img
+                  src="assets/read.gif"
+                  alt="G1 skiing through staggered moguls"
+                  loading="lazy"
+                />
+              </picture>
+              <h3>Read the terrain</h3>
+              <p>
+                A head camera captures depth at 25 Hz. The policy combines two frames with IMU and
+                joint readings to recognize the slope.
+              </p>
+            </article>
+            <article>
+              <picture class="snapshot">
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/choose.webp" />
+                <img src="assets/choose.gif" alt="T2 performing a backflip" loading="lazy" />
+              </picture>
+              <h3>Choose a trick</h3>
+              <p>
+                At a jump, the policy scores eight tricks by landing likelihood. In the halfpipe, it
+                makes a fresh choice on each wall.
+              </p>
+            </article>
+            <article>
+              <picture class="snapshot">
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/land.webp" />
+                <img
+                  src="assets/land.gif"
+                  alt="H2 spraying snow as it brakes after the halfpipe"
+                  loading="lazy"
+                />
+              </picture>
+              <h3>Land and brake</h3>
+              <p>
+                After touchdown, the same policy uses its motion history to recover, change edges
+                and decide when to glide and brake.
+              </p>
+            </article>
+          </div>
+          <div class="training">
+            <p>
+              We trained specialists in mjlab, distilled them into one recurrent G1 policy and
+              adapted it to T2 and H2. Each robot updates its joint targets at 50 Hz.
+            </p>
+            <a href="https://github.com/lzyang2000/HumanoidSki#train"
+              >Training code <svg class="icon"><use href="#out" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"
+        ><img src="mark.svg" alt="" width="35" height="25" />Humanoid Skiing</a
+      >
+      <div class="links">
+        <a href="https://lzyang2000.github.io/" rel="author"
+          >Lizhi Yang <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+        ></a>
+        <a href="https://github.com/lzyang2000/HumanoidSki/tree/main/src/skiing/models"
+          >Checkpoints <svg class="icon"><use href="#out" /></svg
+        ></a>
+        <a href="https://github.com/lzyang2000/HumanoidSki"
+          >GitHub <svg class="icon"><use href="#out" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

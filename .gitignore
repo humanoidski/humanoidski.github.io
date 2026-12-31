@@ -1,0 +1,5 @@
+node_modules/
+__pycache__/
+.ruff_cache/
+.zig-cache/
+MUJOCO_LOG.TXT

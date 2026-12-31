@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/program.mjs tests/route.mjs && node tests/simulation.mjs",
+    "build": "bash tools/build.sh",
+    "start": "node tools/serve.mjs"
+  }
+}
